@@ -34,10 +34,17 @@ dependency: everything here is yours to change once you've created a repo from t
    `README.md`, replace the sample `greet` function (and its entry in `docs/api.rst`) with
    your API, and start building. The documentation publishes to
    `https://northbridge-capital.github.io/<name>/`.
+4. Give the README a `## For agents` section: what the package **Provides**, its
+   **Concepts** (the nouns its API uses), and its **Entry points** (where an agent should start
+   reading). Coding agents and `graftkit org map` read it.
+5. Enable CodeQL code scanning's default setup: Settings, Code security, CodeQL analysis, or
+   `gh api -X PATCH repos/Northbridge-Capital/<name>/code-scanning/default-setup -f
+   state=configured`. Terraform cannot do this (its GitHub provider has no resource for it).
 
 ## What's included
 
-- `pyproject.toml`: hatchling build, `ruff` + `basedpyright` configured, `pytest` with coverage.
+- `pyproject.toml`: hatchling build, `ruff` and `mypy --strict` configured, `pytest` (in
+  parallel) with coverage.
 - `.github/workflows/ci.yml`: lint, type-check, tests (Linux/macOS/Windows, two Python versions),
   lowest-dependency tests, build check, and the `ci-required` job that infrastructure's branch
   protection gates on.
@@ -46,7 +53,8 @@ dependency: everything here is yours to change once you've created a repo from t
 - `docs/` and `.github/workflows/docs.yml`: a Sphinx API reference generated from the
   docstrings (`numpydoc`, `pydata-sphinx-theme`), built strictly in CI and
   published to GitHub Pages on every push to `main`. `tests/test_docstrings.py` and
-  `tests/test_api_reference.py` keep the docstrings and `docs/api.rst` complete.
+  `tests/test_api_reference.py` keep the docstrings and `docs/api.rst` complete;
+  `CONTRIBUTING.md` holds the code rules they enforce.
 - `.github/dependabot.yml`: weekly version updates for GitHub Actions and Python dependencies,
   with a one-week cooldown.
 - `Justfile`: `just sync` / `just lint` / `just test` / `just docs` / `just docs-build`.
