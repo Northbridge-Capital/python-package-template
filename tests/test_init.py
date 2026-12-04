@@ -1,3 +1,5 @@
+"""The package itself: its version."""
+
 import package_name
 
 
