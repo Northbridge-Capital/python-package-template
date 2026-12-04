@@ -18,6 +18,9 @@ export IMPORT_NAME="${REPO_NAME//-/_}"
 
 git mv src/package_name "src/${IMPORT_NAME}"
 
+# The template's plans record how the template was built; a new package starts with none.
+if [ -d docs/plans ]; then git rm -rq docs/plans; fi
+
 # The /e modifier evaluates the replacement as Perl code (here, just an %ENV lookup), so the
 # description/name text is substituted as a literal value -- safe even if it contains
 # characters (&, \, $, /) that would otherwise be special in a replacement string.
