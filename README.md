@@ -3,6 +3,16 @@
 Scaffold for a new public Python package at Northbridge Capital. Starting point, not a managed
 dependency: everything here is yours to change once you've created a repo from this template.
 
+## For agents
+
+- **Provides:** the starting point for a new public Python package: build and tooling config,
+  CI across three operating systems, a Sphinx API reference on GitHub Pages, and a PyPI release
+  workflow with trusted publishing.
+- **Concepts:** template versus managed dependency, `scripts/init.sh`, the `ci-required` check,
+  trusted publishing, governance owned by the `terraform` repo.
+- **Entry points:** "Using this template" below, `scripts/init.sh` (the rename), and
+  `.github/workflows/` (CI, docs and release).
+
 ## Using this template
 
 1. Create a new repo from this template (`gh repo create Northbridge-Capital/<name> --template
