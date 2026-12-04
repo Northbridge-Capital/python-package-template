@@ -1,3 +1,5 @@
+"""The sample greeting."""
+
 import package_name
 
 
