@@ -14,4 +14,5 @@ Example
    :toctree: generated/
    :nosignatures:
 
+   Greeting
    greet
