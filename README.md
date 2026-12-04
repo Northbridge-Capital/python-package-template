@@ -31,8 +31,9 @@ dependency: everything here is yours to change once you've created a repo from t
    URLs across `pyproject.toml`, `CONTRIBUTING.md`, `SECURITY.md` and `docs/`, and deletes
    nothing for you — review the diff.
 3. Delete `scripts/init.sh`, fill in the `<!-- -->` placeholder in `SECURITY.md`, write a real
-   `README.md`, replace the sample `greet` function (and its entry in `docs/api.rst`) with
-   your API, and start building. The documentation publishes to
+   `README.md`, replace the sample `Greeting` model and `greet` function (and their entries in
+   `docs/api.rst`) with your API, and start building. Keep `_model.py`'s `FrozenModel` for your
+   own value objects, or delete it and the `pydantic` dependency if the package holds no data. The documentation publishes to
    `https://northbridge-capital.github.io/<name>/`.
 4. Give the README a `## For agents` section: what the package **Provides**, its
    **Concepts** (the nouns its API uses), and its **Entry points** (where an agent should start
@@ -44,7 +45,9 @@ dependency: everything here is yours to change once you've created a repo from t
 ## What's included
 
 - `pyproject.toml`: hatchling build, `ruff` and `mypy --strict` configured, `pytest` (in
-  parallel) with coverage.
+  parallel) with coverage, and `pydantic` as the one runtime dependency.
+- `src/package_name/_model.py`: `FrozenModel`, the frozen base for value objects, with the
+  validated `replaced()`; the sample `Greeting` shows a model's docstring and `Field` descriptions.
 - `.github/workflows/ci.yml`: lint, type-check, tests (Linux/macOS/Windows, two Python versions),
   lowest-dependency tests, build check, and the `ci-required` job that infrastructure's branch
   protection gates on.

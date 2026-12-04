@@ -2,8 +2,8 @@
 
 from importlib.metadata import version
 
-from .greeting import greet
+from .greeting import Greeting, greet
 
 __version__ = version("REPLACE_ME")
 
-__all__ = ["__version__", "greet"]
+__all__ = ["Greeting", "__version__", "greet"]

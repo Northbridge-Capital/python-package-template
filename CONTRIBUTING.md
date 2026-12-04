@@ -22,7 +22,7 @@ Windows across the supported Python range, the tests against the **lowest** depe
 
 The tests mirror the source: the tests of `src/package_name/greeting.py` are in
 `tests/test_greeting.py`, those of `__init__.py` in `tests/test_init.py`, and those of a private
-module keep its underscore (`_parse.py` -> `tests/test__parse.py`). Checks of the whole
+module keep its underscore (`_model.py` -> `tests/test__model.py`). Checks of the whole
 repository (docstrings, the API reference) have their own modules. Shared fixtures go in
 `tests/conftest.py`.
 
@@ -55,6 +55,9 @@ Every change, a feature as much as a refactor, meets these five requirements:
   Adding a dependency needs a real case, not "might be useful later."
 - **Simple, but production-like:** no async or threads without a measured need. Validate what
   external systems return, fail loudly, and never let a partial result pass as complete.
+- **Pydantic for data, never dataclasses:** value objects subclass `FrozenModel`
+  (`_model.py`: frozen, unknown fields rejected); a changed copy comes from `replaced(...)`,
+  which validates it, never `model_copy(update=...)`. Plain classes hold behaviour only.
 - **Precise types:** `mypy --strict` on everything. `Any` only for genuinely dynamic values,
   `object` for values passed through, `Literal` aliases declared once, and `cast` as a last
   resort: narrow the type at its source instead.
@@ -118,7 +121,10 @@ def load(path: Path, *, limit: int | None = None) -> list[str]:
 
 **Public classes** get a summary, an optional short description, then `Parameters` (only for a
 class with its own `__init__`), `Attributes`, `Methods` (each public method with a one-line
-description), and `Raises` last. A property's docstring is a one-line noun phrase.
+description), and `Raises` last. On a pydantic model, `Attributes` holds only `ClassVar`s and
+properties: **every field, public or private, is described in `Field(description=...)`**, never
+in the docstring; `docs/conf.py` renders them on the API reference. A property's docstring is a
+one-line noun phrase.
 
 **Modules** each have a docstring: a one-line summary, then at most 2 lines.
 
